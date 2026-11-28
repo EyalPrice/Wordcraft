@@ -57,7 +57,7 @@ function openShell({ artSvg, badge }) {
         const b = document.createElement('button');
         b.className = 'btn hear-hint';
         b.innerHTML = `${ICON.speaker}<span>${t().hearIt}</span>`;
-        b.onclick = () => say(hearText, 0.8);
+        b.onclick = () => say(hearText);
         h.appendChild(b);
       }
       h.classList.toggle('on', !!s || !!hearText);
@@ -174,7 +174,7 @@ export function runWordTask(opts) {
         const hear = document.createElement('button');
         hear.className = 'btn small-hear';
         hear.innerHTML = `${ICON.speaker}<span>${t().hear}</span>`;
-        hear.onclick = () => say(word, 0.8);
+        hear.onclick = () => say(word);
         b.append(hear, slots, tiles);
         const slotEls = [...slots.querySelectorAll('.slot')];
         const fillState = new Map(); // slot -> tile
@@ -217,9 +217,9 @@ export function runWordTask(opts) {
         const play = document.createElement('button');
         play.className = 'btn big-listen';
         play.innerHTML = `${ICON.speaker}<span>${t().listen}</span>`;
-        play.onclick = () => say(word, 0.8);
+        play.onclick = () => say(word);
         b.append(play, textEntry(t().typeHere));
-        setTimeout(() => say(word, 0.8), 300);
+        setTimeout(() => say(word), 300);
         api.applyHint = (n) => ui.hint(pattern(word, n === 1 ? 1 : Math.ceil(word.replace(/ /g, '').length / 2)));
       } else if (kind === 'type') {
         ui.prompt(t().typeWord);
@@ -281,7 +281,7 @@ export function runSentenceTask(o) {
         <button class="chip-hear" data-say="subject" aria-label="${t().hear}: ${esc(o.subjectHe)}">${ICON.speaker}</button></span>` : ''}
       <span class="value-chip">${o.swatch ? `<span class="sw" style="background:${o.swatch}"></span>` : ''}<span>${esc(o.valueHe)}</span>
         <button class="chip-hear" data-say="value" aria-label="${t().hear}: ${esc(o.valueHe)}">${ICON.speaker}</button></span>`;
-    chip.querySelectorAll('.chip-hear').forEach((b) => { b.onclick = () => say(b.dataset.say === 'subject' ? o.subject : o.value, 0.8); });
+    chip.querySelectorAll('.chip-hear').forEach((b) => { b.onclick = () => say(b.dataset.say === 'subject' ? o.subject : o.value); });
 
     const blank = (w) => w.replace(/[a-z]/gi, '_');
     const firstL = (w) => w[0] + w.slice(1).replace(/[a-z]/gi, '_');
@@ -387,7 +387,7 @@ export function runKidSay({ word, artHTML, prompt }) {
       ${canListen ? `<button class="btn kid-btn mic primary">${ICON.mic}<span>${t().speak}</span></button>` : ''}
       <button class="btn kid-btn said${canListen ? ' later' : ' primary'}">${t().iSaidIt}</button>`;
     ui.body.appendChild(row);
-    row.querySelector('.hear').onclick = () => say(word, 0.75);
+    row.querySelector('.hear').onclick = () => say(word);
     row.querySelector('.said').onclick = () => finish(true);
     const mic = row.querySelector('.mic');
     if (mic) mic.onclick = async () => {
@@ -400,10 +400,10 @@ export function runKidSay({ word, artHTML, prompt }) {
         tries++;
         sfx.wrong();
         ui.feedback(t().tryAgain, 'bad');
-        if (tries >= 2) { say(word, 0.75); row.querySelector('.said').classList.remove('later'); }
+        if (tries >= 2) { row.querySelector('.said').classList.remove('later'); row.querySelector('.hear').classList.add('pulse'); }
       }
     };
-    setTimeout(() => say(word, 0.75), 400);
+    // The word is not played automatically: a child who knows it just says it; others tap "hear it".
   });
 }
 

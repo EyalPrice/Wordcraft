@@ -1,6 +1,7 @@
 // Wordcraft – main game screen.
 import { ART, PEOPLE_ART, DRESS_ART, ACCESSORIES, SKINS, HAIR_COLORS, characterBase, svg, shade } from './art.js';
 import { WORLD_ART, COLORING } from './art-worlds.js';
+import { MORE_ART } from './art-more.js';
 import { PLACES, ITEMS, COLORS, TEXTURES, TEXTURE_NAMES, ACTIONS, FEELINGS, RANKS, itemsFor, itemById, placeById, catOf, worldRank } from './data.js';
 import { STR } from './i18n.js';
 import { sfx, setSound } from './sound.js';
@@ -8,7 +9,7 @@ import { say } from './speech.js';
 import { state, save, resetAll, nextUid, recordWordResult, addPoints, learnWord, rankIndex, setDemo, replaceState, newChar } from './state.js';
 import { runWordTask, runSentenceTask, runKidSay, confirmBox, ICON } from './tasks.js';
 
-Object.assign(ART, WORLD_ART);
+Object.assign(ART, WORLD_ART, MORE_ART);
 import { logoHTML } from './logo.js';
 
 const app = document.getElementById('app');
@@ -19,7 +20,7 @@ const rand = (a) => a[Math.floor(Math.random() * a.length)];
 const SKY = ['cloud', 'sun', 'kite', 'bird', 'butterfly'];
 const WALL = ['window', 'curtain', 'picture', 'poster', 'clock', 'mirror', 'blackboard', 'map', 'sign_open', 'class_clock'];
 // Flat things lie on the floor, so they start in the back layer (behind furniture and people).
-const FLAT = ['rug', 'towel', 'sea', 'crater'];
+const FLAT = ['rug', 'towel', 'sea', 'crater', 'pond', 'crosswalk', 'blanket'];
 const startsBehind = (id) => FLAT.includes(id) || WALL.includes(id);
 
 // Dress-up character placement inside the 4:3 scene (character box is 200x420).
@@ -519,7 +520,7 @@ let eraser = false;
 
 // A saved drawing is a picture (data URL) under the outline. Older saves (area fills) are ignored.
 const savedDrawing = (id) => (typeof state.coloring[id] === 'string' ? state.coloring[id] : null);
-const pageThumb = (id) => `<span class="kid-thumb">${savedDrawing(id) ? `<img src="${savedDrawing(id)}" alt="">` : ''}${svg(COLORING[id], '0 0 200 200')}</span>`;
+const pageThumb = (id) => `<span class="kid-thumb">${savedDrawing(id) ? `<img src="${savedDrawing(id)}" alt="">` : ''}${svg(COLORING[id], '0 0 200 200', 'preserveAspectRatio="none"')}</span>`;
 
 function renderColoring() {
   const page = view.page;
@@ -540,7 +541,7 @@ function renderColoring() {
       <section class="kid-canvas-wrap">
         <div class="kid-canvas" id="kidCanvas" aria-label="${esc(he)}">
           <canvas width="600" height="600" id="paper"></canvas>
-          <div class="kid-lines">${svg(COLORING[page], '0 0 200 200')}</div>
+          <div class="kid-lines">${svg(COLORING[page], '0 0 200 200', 'preserveAspectRatio="none"')}</div>
         </div>
       </section>
       <aside class="panel kid-panel" dir="${t().dir}">

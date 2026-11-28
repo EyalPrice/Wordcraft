@@ -12,12 +12,15 @@ function pickVoice() {
 }
 if (canSpeak) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
 
-export function say(text, rate = 0.9) {
+// Words are spoken slowly and clearly, so a learner can hear every part of the word.
+// A single word is slowest; a full sentence is a little faster so it still sounds natural.
+export function say(text) {
   if (!canSpeak) return;
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
   u.lang = 'en-US';
-  u.rate = rate;
+  u.rate = text.trim().split(/\s+/).length > 2 ? 0.62 : 0.5;
+  u.pitch = 1;
   if (voice) u.voice = voice;
   speechSynthesis.speak(u);
 }

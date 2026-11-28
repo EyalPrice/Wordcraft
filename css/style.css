@@ -362,8 +362,8 @@ svg { display: block; }
 .kid-card:hover { transform: translateY(-3px) rotate(-1deg); }
 .kid-page { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; padding: 8px 16px 16px; max-width: 1300px; margin: 0 auto; }
 @media (max-width: 860px) { .kid-page { grid-template-columns: 1fr; } }
-.kid-canvas-wrap { display: flex; justify-content: center; }
-.kid-canvas { position: relative; width: min(100%, calc(100vh - 110px)); aspect-ratio: 1; background: #fff; border: 3px solid var(--navy); border-radius: 26px; box-shadow: var(--shadow); overflow: hidden; }
+.kid-canvas-wrap { display: flex; justify-content: center; align-items: flex-start; }
+.kid-canvas { position: relative; flex: none; width: min(100%, calc(100vh - 110px)); height: auto; aspect-ratio: 1 / 1; background: #fff; border: 3px solid var(--navy); border-radius: 26px; box-shadow: var(--shadow); overflow: hidden; }
 .kid-canvas canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
 .kid-lines { position: absolute; inset: 0; pointer-events: none; }
 .kid-lines svg { width: 100%; height: 100%; }
@@ -385,3 +385,4 @@ svg { display: block; }
 .kid-btn { min-height: 64px; font-size: 1.3rem; padding: 10px 22px; }
 .kid-btn svg { width: 30px; height: 30px; }
 .kid-btn.later { opacity: 0.55; }
+.kid-btn.hear.pulse { animation: glow 1.2s infinite; background: #FFF6D6; }
