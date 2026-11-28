@@ -1,6 +1,6 @@
 # Wordcraft – Product Specification
 
-*Version 0.5 – feedback round 3 applied (coloring with a free pencil, coloring-book drawings, layers, character accessories move with the character). Stored in the GitHub repo (EyalPrice/Wordcraft) as SPEC.md and updated with each release.*
+*Version 0.5.1 – coloring world: "hear it" button only when needed, no automatic word playback (spec only, code not updated yet). Version 0.5 – feedback round 3 applied (coloring with a free pencil, coloring-book drawings, layers, character accessories move with the character). Stored in the GitHub repo (EyalPrice/Wordcraft) as SPEC.md and updated with each release.*
 
 ## 1. Overview
 
@@ -180,12 +180,14 @@ Wordcraft (Hebrew subtitle: "יוצרים עם מילים באנגלית") is a 
 | 2026-11-25 | Feedback round 3: coloring world open to all; coloring-book drawings; free pencil instead of area fill |
 | 2026-11-25 | Layers: send-to-back button; flat and wall items start in the back layer |
 | 2026-11-25 | Character accessories move with the character in every action |
+| 2026-11-28 | Coloring world: words are not played automatically; "hear it" button for animals and colors, used only when needed |
 
 ### Coloring world for little kids (open to everyone from the start)
 
 - 12 coloring-book pictures of animals (lion, elephant, hippo, cat, dog, fish, bird, butterfly, frog, pig, cow, bear), drawn as real line drawings in flowing lines, not built from circles and squares.
-- The child picks a picture. The first time, they hear the English word and say it (speech recognition; an "I said it!" button when the browser can't listen, or after two tries).
-- To pick a color, the child hears and says the color word.
+- The child is asked in Hebrew what to color, picks a picture and says its English word (speech recognition; an "I said it!" button when the browser can't listen, or after two tries).
+- To pick a color, the child says the color word.
+- The word is not played automatically. A child who knows the word says it on their own. A child who doesn't know it taps the "hear it" button (for both animals and colors), hears the word and repeats it.
 - Coloring is free drawing with a pencil: color appears only where the finger or mouse goes (no fill-the-area tap). Three pencil sizes, an eraser, and a "start over" button. The picture's lines always stay on top.
 - To change color, the child picks and says another color.
 - Words the child said are shown on the picture and color buttons. Drawings are saved in the browser and shown on the picture cards.
