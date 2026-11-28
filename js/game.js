@@ -2,14 +2,15 @@
 import { ART, PEOPLE_ART, DRESS_ART, ACCESSORIES, SKINS, HAIR_COLORS, characterBase, svg, shade } from './art.js';
 import { WORLD_ART, COLORING } from './art-worlds.js';
 import { MORE_ART } from './art-more.js';
+import { V2_ART, NEW5_ART } from './art-v2.js';
 import { PLACES, ITEMS, COLORS, TEXTURES, TEXTURE_NAMES, ACTIONS, FEELINGS, RANKS, itemsFor, itemById, placeById, catOf, worldRank } from './data.js';
 import { STR } from './i18n.js';
-import { sfx, setSound } from './sound.js';
+import { sfx, setSound, voices, startMusic, stopMusic } from './sound.js';
 import { say } from './speech.js';
 import { state, save, resetAll, nextUid, recordWordResult, addPoints, learnWord, rankIndex, setDemo, replaceState, newChar } from './state.js';
 import { runWordTask, runSentenceTask, runKidSay, confirmBox, ICON } from './tasks.js';
 
-Object.assign(ART, WORLD_ART, MORE_ART);
+Object.assign(ART, WORLD_ART, MORE_ART, V2_ART, NEW5_ART); // style 2 (round 5) replaces the bedroom basics
 import { logoHTML } from './logo.js';
 
 const app = document.getElementById('app');
@@ -133,6 +134,7 @@ function bindHeader() {
 
 // ---------- home: choose a place ----------
 function renderHome() {
+  stopMusic(); musicUid = null;
   const cards = PLACES.map((p) => {
     if (!isOpen(p)) {
       const r = RANKS[worldRank(p.id)];
@@ -166,14 +168,33 @@ function renderHome() {
   });
 }
 
+// The card shows a small picture of what was built in that world (round 5).
 function placePreview(id) {
-  if (id === 'coloring') return ['lion', 'elephant', 'fish'].map((k) => `<span>${svg(COLORING[k], '0 0 200 200')}</span>`).join('');
+  if (id === 'coloring') {
+    const done = KID_PAGES.map(([k]) => k).filter((k) => savedDrawing(k));
+    const show = (done.length ? done : ['lion', 'elephant', 'fish']).slice(0, 3);
+    return show.map((k) => `<span class="kid-thumb pv-kid">${savedDrawing(k) ? `<img src="${savedDrawing(k)}" alt="">` : ''}${svg(COLORING[k], '0 0 200 200', 'preserveAspectRatio="none"')}</span>`).join('');
+  }
   if (id === 'dressup') return state.chars.slice(0, 3).map((c) => `<span class="pv-char">${charSVG(c)}</span>`).join('');
-  const show = { bedroom: ['bed', 'lamp', 'plant'], park: ['tree', 'swing', 'dog'], track: ['car', 'flag', 'cone'], garden: ['sunflower', 'watering_can', 'ladybug'],
-    kitchen: ['fridge', 'stove', 'cake'], beach: ['beach_umbrella', 'sandcastle', 'crab'], street: ['house', 'stop_sign', 'street_bus'], restaurant: ['pizza', 'burger', 'juice'],
-    classroom: ['blackboard', 'globe', 'pencil'], airport: ['airplane', 'suitcase', 'control_tower'], forest: ['castle', 'mushroom', 'owl'], graffiti: ['spray_can', 'tag_wow', 'heart'],
-    moon: ['astronaut', 'planet', 'moon_rover'] }[id] || [];
-  return show.map((k) => `<span>${artFor(itemById(k))}</span>`).join('');
+  return miniScene(id);
+}
+
+// A still copy of the scene (no buttons, no dragging), used on the world cards.
+function miniScene(pid) {
+  const p = placeById(pid);
+  const w = state.worlds[pid];
+  const [s0, s1] = p.surfaces;
+  let h = `<div class="surf surf-top" style="height:${p.split}%;background:${esc(texBG(w.tex[s0.id], w.bg[s0.id]))}"></div>`;
+  if (s1) h += `<div class="surf surf-bottom" style="top:${p.split}%;background:${esc(texBG(w.tex[s1.id], w.bg[s1.id]))}">${pid === 'track' ? '<span class="kerb"></span>' : ''}</div>`;
+  w.items.forEach((inst) => {
+    const isChar = inst.id === '_char';
+    const ch = isChar ? charById(inst.charId) : null;
+    const it = isChar ? null : itemById(inst.id);
+    if (isChar ? !ch : !it) return;
+    h += `<div class="placed" style="left:${inst.x}%;top:${inst.y}%;width:${inst.w}%"><div class="flipper" style="transform:rotate(${inst.rot || 0}deg) scaleX(${inst.flip ? -1 : 1})">${isChar ? charSVG(ch) : artFor(it, inst)}</div></div>`;
+  });
+  if (!w.items.length) h += `<span class="mini-empty">${t().miniEmpty}</span>`;
+  return `<span class="mini-scene" aria-hidden="true">${h}</span>`;
 }
 
 // ---------- world screen ----------
@@ -257,6 +278,7 @@ function drawScene() {
   }
   if (p.id === 'dressup') drawCharacter(sc);
   const list = itemsOf(p.id);
+  if (musicUid !== null && !list.some((x) => x.uid === musicUid)) { stopMusic(); musicUid = null; }
   if (!list.length && p.id !== 'dressup') sc.insertAdjacentHTML('beforeend', `<p class="scene-empty" dir="${t().dir}">${t().emptyScene}</p>`);
   list.forEach((inst) => {
     const isChar = inst.id === '_char';
@@ -266,7 +288,7 @@ function drawScene() {
     const el = document.createElement('div');
     const act = it.person && inst.action ? (ACTIONS.find((a) => a.en === inst.action) || {}).cls : '';
     const behind = it.acc && it.acc[inst.v || 0] === 'wings';
-    el.className = `placed${view.sel === inst.uid ? ' sel' : ''} ${act || ''}${behind ? ' behind' : ''}${isChar ? ' is-char' : ''}`;
+    el.className = `placed${view.sel === inst.uid ? ' sel' : ''} ${act || ''}${behind ? ' behind' : ''}${isChar ? ' is-char' : ''}${inst.uid === musicUid ? ' rx-music' : ''}`;
     el.style.left = inst.x + '%';
     el.style.top = inst.y + '%';
     el.style.width = inst.w + '%';
@@ -305,7 +327,7 @@ function makeDraggable(el, inst, sc) {
     const moved = start.moved;
     start = null;
     el.classList.remove('dragging');
-    if (moved) save(); else select(inst.uid); // tapping selects; the word is heard only with the speaker button
+    if (moved) save(); else { select(inst.uid); react(el, inst); } // tapping selects and the thing reacts once
   };
   el.addEventListener('pointerup', end);
   el.addEventListener('pointercancel', end);
@@ -315,6 +337,46 @@ function makeDraggable(el, inst, sc) {
     if (k) { e.preventDefault(); inst.x = Math.max(0, Math.min(100, inst.x + k[0])); inst.y = Math.max(0, Math.min(100, inst.y + k[1])); el.style.left = inst.x + '%'; el.style.top = inst.y + '%'; save(); }
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(inst.uid); }
   });
+}
+
+// ---------- touch reactions (round 5): every thing does something once when tapped ----------
+// [animation, sound]. Music things start a tune on the first tap and stop it on the next tap.
+const MUSIC = ['speaker', 'radio', 'record_player'];
+let musicUid = null;
+const REACT = {
+  cat: ['rx-hop', 'meow'], dog: ['rx-wag', 'woof'], rabbit: ['rx-hop', 'boing'], hamster: ['rx-wiggle', 'chirp'], turtle: ['rx-slow', null],
+  fish: ['rx-swim', 'bubbles'], parrot: ['rx-wiggle', 'chirp'], bird: ['rx-fly', 'chirp'], garden_bird: ['rx-fly', 'chirp'], butterfly: ['rx-fly', 'magic'],
+  garden_butterfly: ['rx-fly', 'magic'], duck: ['rx-wiggle', 'quack'], squirrel: ['rx-hop', 'chirp'], horse: ['rx-hop', 'boing'], unicorn: ['rx-glow', 'magic'],
+  bee: ['rx-fly', 'buzz'], ladybug: ['rx-wiggle', null], snail: ['rx-slow', null], owl: ['rx-wiggle', 'hoot'], fox: ['rx-hop', 'woof'], deer: ['rx-hop', null],
+  forest_rabbit: ['rx-hop', 'boing'], dragon: ['rx-shake', 'roar'], forest_unicorn: ['rx-glow', 'magic'], forest_bear: ['rx-shake', 'roar'], hedgehog: ['rx-wiggle', null],
+  seagull: ['rx-fly', 'chirp'], crab: ['rx-side', null], starfish: ['rx-spin', 'magic'], beach_fish: ['rx-swim', 'bubbles'], jellyfish: ['rx-float', 'bubbles'],
+  car: ['rx-drive', 'vroom'], truck: ['rx-drive', 'horn'], bus: ['rx-drive', 'horn'], motorcycle: ['rx-drive', 'vroom'], street_car: ['rx-drive', 'horn'],
+  street_bus: ['rx-drive', 'horn'], street_bike: ['rx-drive', 'ring'], taxi: ['rx-drive', 'horn'], police_car: ['rx-drive', 'siren'], ambulance: ['rx-drive', 'siren'],
+  tractor: ['rx-drive', 'vroom'], scooter: ['rx-drive', null], bicycle: ['rx-drive', 'ring'], skateboard: ['rx-drive', null], airplane: ['rx-fly', 'rocket'],
+  helicopter: ['rx-fly', 'rocket'], rocket: ['rx-launch', 'rocket'], moon_rocket: ['rx-launch', 'rocket'], ufo: ['rx-float', 'magic'], moon_rover: ['rx-drive', null],
+  hot_air_balloon: ['rx-float', null], balloon: ['rx-float', null], kite: ['rx-float', null], phone: ['rx-shake', 'ring'], clock: ['rx-wiggle', 'tick'],
+  class_clock: ['rx-wiggle', 'tick'], stopwatch: ['rx-wiggle', 'tick'], lamp: ['rx-glow', null], candle: ['rx-glow', null], campfire: ['rx-glow', 'crackle'],
+  wand: ['rx-glow', 'magic'], crystal: ['rx-glow', 'magic'], star: ['rx-spin', 'magic'], shooting_star: ['rx-fly', 'magic'], comet: ['rx-fly', 'magic'],
+  sea: ['rx-wave', 'splash'], pond: ['rx-wave', 'splash'], fountain: ['rx-wave', 'splash'], ball: ['rx-bounce', 'boing'], beach_ball: ['rx-bounce', 'boing'],
+  frisbee: ['rx-spin', null], dolphin: ['rx-hop', 'splash'], wolf: ['rx-shake', 'hoot'], robot: ['rx-wiggle', 'magic'], fire_truck: ['rx-drive', 'siren'],
+  garbage_truck: ['rx-drive', 'horn'], go_kart: ['rx-drive', 'vroom'], kayak: ['rx-float', 'splash'], parachute: ['rx-float', null], alarm_clock: ['rx-shake', 'ring'],
+  trampoline: ['rx-bounce', 'boing'], microphone: ['rx-wiggle', 'magic'], potion: ['rx-glow', 'magic'], treasure_chest: ['rx-glow', 'magic'], piggy_bank: ['rx-hop', 'boing'], swing: ['rx-swing', null], alien: ['rx-hop', 'magic'], tv: ['rx-glow', null], computer: ['rx-glow', null],
+};
+function react(el, inst) {
+  if (inst.id === '_char') return;
+  if (MUSIC.includes(inst.id)) {
+    const on = musicUid !== inst.uid;
+    document.querySelectorAll('.placed.rx-music').forEach((x) => x.classList.remove('rx-music'));
+    stopMusic(); musicUid = null;
+    if (on) { startMusic(); musicUid = inst.uid; el.classList.add('rx-music'); }
+    return;
+  }
+  const [anim, snd] = REACT[inst.id] || ['rx-hop', null];
+  el.classList.remove(...[...el.classList].filter((c) => c.startsWith('rx-')));
+  void el.offsetWidth; // restart the animation
+  el.classList.add(anim);
+  if (snd && voices[snd]) voices[snd]();
+  setTimeout(() => el.classList.remove(anim), 1600);
 }
 
 function select(uid) {

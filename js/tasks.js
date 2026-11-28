@@ -400,10 +400,11 @@ export function runKidSay({ word, artHTML, prompt }) {
         tries++;
         sfx.wrong();
         ui.feedback(t().tryAgain, 'bad');
-        if (tries >= 2) { row.querySelector('.said').classList.remove('later'); row.querySelector('.hear').classList.add('pulse'); }
+        if (tries >= 2) { say(word); row.querySelector('.said').classList.remove('later'); }
       }
     };
-    // The word is not played automatically: a child who knows it just says it; others tap "hear it".
+    // Little kids: the word is played right away (round 5), and again with the "hear it" button.
+    setTimeout(() => { if (!done) say(word); }, 350);
   });
 }
 

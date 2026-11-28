@@ -386,3 +386,47 @@ svg { display: block; }
 .kid-btn svg { width: 30px; height: 30px; }
 .kid-btn.later { opacity: 0.55; }
 .kid-btn.hear.pulse { animation: glow 1.2s infinite; background: #FFF6D6; }
+
+/* round 5: world cards show a small picture of what was built */
+.place-art:has(.mini-scene) { width: 100%; height: auto; }
+.mini-scene { position: relative; display: block; width: 100% !important; aspect-ratio: 4 / 3; overflow: hidden; border: 2px solid var(--navy); border-radius: 14px; background: #DDEFF5; pointer-events: none; }
+.mini-scene .placed { cursor: default; }
+.mini-scene .kerb { height: 4px; background: repeating-linear-gradient(90deg, #E0453B 0 10px, #fff 10px 20px); }
+.mini-empty { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; font-size: 0.9rem; color: var(--blue); background: rgba(255, 255, 255, 0.45); }
+.pv-kid { width: 64px !important; height: 64px; border: 2px solid #C5DCE8; border-radius: 10px; overflow: hidden; background: #fff; }
+.mini-scene span { width: auto !important; }
+
+/* round 5: touch reactions – each runs once */
+.placed[class*="rx-"] .flipper > svg { transform-origin: 50% 90%; }
+.rx-hop .flipper > svg { animation: rx-hop 0.7s ease-out; }
+.rx-bounce .flipper > svg { animation: rx-hop 0.5s ease-out 2; }
+.rx-wiggle .flipper > svg { animation: rx-wiggle 0.6s ease-in-out; }
+.rx-wag .flipper > svg { animation: rx-wiggle 0.3s ease-in-out 3; }
+.rx-shake .flipper > svg { animation: rx-shake 0.5s linear; }
+.rx-slow .flipper > svg { animation: rx-side 1.5s ease-in-out; }
+.rx-side .flipper > svg { animation: rx-side 0.8s ease-in-out; }
+.rx-spin .flipper > svg { animation: rx-spin 0.9s ease-in-out; transform-origin: 50% 50%; }
+.rx-drive .flipper > svg { animation: rx-drive 1.2s ease-in-out; }
+.rx-fly .flipper > svg { animation: rx-fly 1.3s ease-in-out; }
+.rx-float .flipper > svg { animation: rx-float 1.4s ease-in-out; }
+.rx-launch .flipper > svg { animation: rx-launch 1.4s ease-in-out; }
+.rx-glow .flipper > svg { animation: rx-glow 1.2s ease-in-out; }
+.rx-wave .flipper > svg { animation: rx-wave 1s ease-in-out; }
+.rx-swing .flipper > svg { animation: rx-wiggle 1.2s ease-in-out; transform-origin: 50% 10%; }
+.rx-swim .swimmer { animation: rx-swim 1.5s ease-in-out; transform-box: fill-box; transform-origin: center; }
+.rx-swim .swimmer.s2 { animation-delay: 0.15s; }
+.rx-music .flipper > svg { animation: rx-beat 0.44s ease-in-out infinite; }
+@keyframes rx-hop { 0%, 100% { transform: translateY(0) scale(1); } 15% { transform: scale(1.06, 0.92); } 45% { transform: translateY(-22%) scale(0.96, 1.05); } 75% { transform: translateY(0) scale(1.04, 0.96); } }
+@keyframes rx-wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-8deg); } 75% { transform: rotate(8deg); } }
+@keyframes rx-shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-5%); } 40%, 80% { transform: translateX(5%); } }
+@keyframes rx-side { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(12%); } }
+@keyframes rx-spin { to { transform: rotate(360deg); } }
+@keyframes rx-drive { 0%, 100% { transform: translateX(0); } 40% { transform: translateX(18%); } 70% { transform: translateX(-6%); } }
+@keyframes rx-fly { 0%, 100% { transform: translate(0, 0) rotate(0); } 30% { transform: translate(10%, -25%) rotate(-6deg); } 65% { transform: translate(-8%, -15%) rotate(6deg); } }
+@keyframes rx-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-18%); } }
+@keyframes rx-launch { 0%, 100% { transform: translateY(0); } 10% { transform: translateX(-2%); } 20% { transform: translateX(2%); } 55% { transform: translateY(-40%); } }
+@keyframes rx-glow { 0%, 100% { filter: none; } 40% { filter: brightness(1.35) drop-shadow(0 0 10px #FFE18A); } }
+@keyframes rx-wave { 0%, 100% { transform: scaleY(1); } 30% { transform: scaleY(1.08); } 60% { transform: scaleY(0.95); } }
+@keyframes rx-swim { 0%, 100% { transform: translateX(0); } 35% { transform: translateX(-30px) scaleX(1); } 50% { transform: translateX(-30px) scaleX(-1); } 85% { transform: translateX(0) scaleX(-1); } }
+@keyframes rx-beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .placed[class*="rx-"] .flipper > svg, .rx-swim .swimmer { animation: none !important; } }

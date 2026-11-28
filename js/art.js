@@ -408,8 +408,8 @@ export const ART = {
     <rect x="8" y="30" width="84" height="60" rx="3" fill="${F('#9EDBEF', 6, -10)}" opacity=".9"/>
     <rect x="8" y="80" width="84" height="10" fill="#D9C38F"/>
     <path d="M20 80 Q18 64 24 52 M26 80 Q30 66 26 56 M76 80 Q72 62 80 50" stroke="#3F9E5E" stroke-width="2.4" fill="none"/>
-    <path d="M40 56 Q52 46 62 56 Q52 66 40 56 Z" fill="${FH(c)}"/><path d="M62 56 L70 50 L70 62 Z" fill="${c}"/><circle cx="45" cy="55" r="1.4" fill="${DARK}"/>
-    <path d="M30 70 Q36 66 42 70 Q36 74 30 70 Z" fill="${lt(c, 20)}"/>
+    <g class="swimmer"><path d="M40 56 Q52 46 62 56 Q52 66 40 56 Z" fill="${FH(c)}"/><path d="M62 56 L70 50 L70 62 Z" fill="${c}"/><circle cx="45" cy="55" r="1.4" fill="${DARK}"/></g>
+    <g class="swimmer s2"><path d="M30 70 Q36 66 42 70 Q36 74 30 70 Z" fill="${lt(c, 20)}"/></g>
     <circle cx="56" cy="40" r="1.6" fill="none" stroke="#FFFFFF"/><circle cx="58" cy="34" r="1.2" fill="none" stroke="#FFFFFF"/>
     <rect x="6" y="26" width="88" height="5" rx="1.5" fill="${DARK}"/><rect x="6" y="90" width="88" height="4" fill="${DARK}"/>`,
   parrot: (c) => `${sh(50, 94, 14)}

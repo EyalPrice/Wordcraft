@@ -1,6 +1,6 @@
 # Wordcraft – Product Specification
 
-*Version 0.6 – feedback round 4: slow, clear speech; coloring pictures redrawn and richer; coloring cards line up with the lines; about 50 new items in every world, a step more realistic. Version 0.5.1 – coloring world: "hear it" button only when needed, no automatic word playback (now built in 0.6). Version 0.5 – feedback round 3 applied (coloring with a free pencil, coloring-book drawings, layers, character accessories move with the character). Stored in the GitHub repo (EyalPrice/Wordcraft) as SPEC.md and updated with each release.*
+*Version 0.7 – feedback round 5: things react once when touched; the speaker plays music (tap again to stop); coloring world says the animal and color names right away again; world cards show what was built; style 2 (more grown-up, design-game look) started with the bedroom basics and 52 new items. Version 0.6 – feedback round 4: slow, clear speech; coloring pictures redrawn and richer; coloring cards line up with the lines; about 50 new items in every world, a step more realistic. Version 0.5.1 – coloring world: "hear it" button only when needed, no automatic word playback (now built in 0.6). Version 0.5 – feedback round 3 applied (coloring with a free pencil, coloring-book drawings, layers, character accessories move with the character). Stored in the GitHub repo (EyalPrice/Wordcraft) as SPEC.md and updated with each release.*
 
 ## 1. Overview
 
@@ -76,7 +76,7 @@ Wordcraft (Hebrew subtitle: "יוצרים עם מילים באנגלית") is a 
 - The other 10 open one by one as the player earns points (see Rewards): garden, kitchen, beach, street, restaurant, classroom, airport, magic forest, graffiti wall, the moon. Locked worlds show a lock and the rank that opens them.
 - Test mode for the team: open `play.html?test=wordcraft-team` once and every world and prize is open in that browser. `play.html?test=off` (or the button in Settings) turns it off.
 - Each starting place focuses on a different word area.
-- Each world has its own surfaces, categories and items (about 310 items in all; every world got 3–5 new items in round 4), and its own people (e.g. waiter, astronaut, pilot, lifeguard, gardener, wizard).
+- Each world has its own surfaces, categories and items (about 360 items in all; every world got 3–5 new items in round 4 and 4 more in round 5), and its own people (e.g. waiter, astronaut, pilot, lifeguard, gardener, wizard).
 - Multiple places are saved.
 
 ## 9. Items and customization
@@ -86,6 +86,8 @@ Wordcraft (Hebrew subtitle: "יוצרים עם מילים באנגלית") is a 
 - Surfaces have textures as well as colors, everywhere: walls (plain, stripes, dots, bricks, wood, checks, flowers, waves), floors (wood, tiles, checks, carpet, stone), sky (plain, sunset, night, clouds), grass (plain, flowers, stripes, sand), road (asphalt, dirt, checks). Textures are free to choose; changing a color needs a sentence.
 - Many animals, each with variants: cat, dog, rabbit, hamster, turtle, fish (aquarium), parrot, bird, butterfly, duck, squirrel, horse, unicorn.
 - Every placed item can be moved, resized, rotated, flipped, brought to the front layer or sent to the back layer (two buttons in the item toolbar).
+- Touch reactions: tapping a placed thing makes it do something once – the aquarium fish swims, the cat says meow, the dog barks, cars drive a little and honk, birds fly up, lamps glow, balls bounce. Each reaction plays once per tap, so it is never annoying.
+- Music: the speaker, the radio and the record player play a short happy tune on the first tap and stop on the next tap. The music also stops when leaving the world or removing the thing.
 - Flat floor things (rug, towel, sea, crater, pond, crosswalk, blanket) and wall things (window, curtain, picture, poster, clock, mirror, blackboard, map, sign) start in the back layer automatically, so they never cover furniture or people.
 - Almost everything is available from the start. The player should not depend on the game to express their style.
 - Only a few special items and new places are locked and unlocked by progress.
@@ -130,7 +132,8 @@ Wordcraft (Hebrew subtitle: "יוצרים עם מילים באנגלית") is a 
 ## 13. Visual style and sound
 
 - Teens: a modern, more realistic flat style with soft shading and depth, real proportions, and characters that look like teens (reference feel: modern design-play apps; our own drawings, not copied).
-- New items (round 4 and on) are a step more realistic and less emoji-like: real proportions, light from the top-left, small material details (seams, rims, reflections). A balance between creative and real, not photo-realistic.
+- Style 2 (round 5): a more grown-up, designed look, inspired by modern design-play games such as Toca Boca (inspiration only – all our own drawings, nothing copied). Flat colors without glossy gradients or shiny highlights; things seen slightly from above (front, lighter top and darker side); real details such as seams, handles, legs, stitching and fabric patterns. Built so far: the bedroom basics (beds, sofa, armchair, chair, table, desk, nightstand, wardrobe, shelf, floor and desk lamps, plant, rug, window, picture, clock, pillow) and the 52 round-5 items. The rest of the worlds follow one by one after approval.
+- Round 4 items are a step more realistic and less emoji-like: real proportions, light from the top-left, small material details (seams, rims, reflections). A balance between creative and real, not photo-realistic.
 - Little kids: the first cute cartoon style is kept (js/art-kids.js) for the coming coloring world.
 - Colors: shades of blue (blue, light blue, turquoise) and green, with fun textures such as subtle checkers.
 - Sounds: short, varied, modern effects, not childish and not old-fashioned. Claude picks the first set; the team adjusts later.
@@ -156,6 +159,8 @@ Wordcraft (Hebrew subtitle: "יוצרים עם מילים באנגלית") is a 
 - The screenshots loop: after the last one, the first comes in from the right (no rewind).
 - Footer: "משחק מאת אביגיל פרייס" and "כל הזכויות שמורות 2026 ©".
 - Hebrew by default, with a switch to English.
+
+- World choice screen: every world card shows a small live picture of what the player built there, updated whenever something is added. The character studio card shows the player's characters, and the coloring card shows the pictures the child colored.
 
 ## 16. Saving progress
 
@@ -188,6 +193,11 @@ Wordcraft (Hebrew subtitle: "יוצרים עם מילים באנגלית") is a 
 | 2026-11-28 | 0.6 – Coloring: elephant, hippo, pig and cow redrawn; every picture got a scene with more to color (sun, clouds, grass, flowers, and more) |
 | 2026-11-28 | 0.6 – Coloring cards: saved drawings line up exactly with the lines (the drawing area is always square) |
 | 2026-11-28 | 0.6 – About 50 new items across all worlds, a step more realistic; Avigail will later adjust each world with her own word list |
+| 2026-11-28 | 0.7 – Touch reactions: every thing reacts once when tapped (fish swims, cat meows); speaker/radio/record player toggle music |
+| 2026-11-28 | 0.7 – Coloring world: animal and color names are played right away again (replaces the 0.5.1 decision) |
+| 2026-11-28 | 0.7 – Coloring animals will be redrawn from Avigail's own hand drawings in a later round |
+| 2026-11-28 | 0.7 – Style 2, inspired by Toca Boca: flat, designed, more grown-up; bedroom basics and 52 new items first, other worlds after approval |
+| 2026-11-28 | 0.7 – World cards show a live picture of what was built; studio card shows the characters; coloring card shows the colored pictures |
 
 ### Coloring world for little kids (open to everyone from the start)
 
@@ -195,7 +205,7 @@ Wordcraft (Hebrew subtitle: "יוצרים עם מילים באנגלית") is a 
 - Every picture is a small scene with more to color: the animal plus things like a sun, clouds, grass, flowers, bubbles, a bone, a ball of yarn, a bush or a honey pot.
 - The child is asked in Hebrew what to color, picks a picture and says its English word (speech recognition; an "I said it!" button when the browser can't listen, or after two tries).
 - To pick a color, the child says the color word.
-- The word is not played automatically. A child who knows the word says it on their own. A child who doesn't know it taps the "hear it" button (for both animals and colors), hears the word and repeats it.
+- The word is played right away, both for animals and colors (changed back in round 5), and can be heard again with the "hear it" button. If the child tries twice and the browser didn't hear the word, it is played again and the "I said it!" button lights up.
 - Coloring is free drawing with a pencil: color appears only where the finger or mouse goes (no fill-the-area tap). Three pencil sizes, an eraser, and a "start over" button. The picture's lines always stay on top.
 - To change color, the child picks and says another color.
 - Words the child said are shown on the picture and color buttons. Drawings are saved in the browser and shown on the picture cards, exactly on the lines (the drawing area is always square).
@@ -207,6 +217,8 @@ Wordcraft (Hebrew subtitle: "יוצרים עם מילים באנגלית") is a 
 - Daily challenge with a special item.
 - "My Words" collection with pictures and a hear button.
 - A short parent screen showing the words little kids learned.
+- Coloring world: Avigail draws the animals by hand (thick black lines on white paper, one animal per page, photographed from above) and Claude turns them into coloring pages.
+- Style 2 for every world, one world per round, after the team approves the bedroom sample.
 
 ## 19. Open questions
 
